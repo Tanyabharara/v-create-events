@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin · V Create Events</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: { extend: {
+    colors: {
+      primary: "#b80049", "on-primary": "#ffffff", "primary-fixed": "#ffd9de",
+      "primary-container": "#e2165f", "on-primary-fixed-variant": "#900038",
+      secondary: "#8b5000", "secondary-container": "#ff9800",
+      surface: "#fbf9f1", "surface-container": "#f0eee6",
+      "surface-container-low": "#f5f4ec", "surface-container-lowest": "#ffffff",
+      "surface-container-high": "#eae8e0",
+      "on-surface": "#1b1c17", "on-surface-variant": "#5b3f43",
+      "outline-variant": "#e4bdc2", outline: "#8f6f73",
+      error: "#ba1a1a", "error-container": "#ffdad6", background: "#fbf9f1",
+    },
+    fontFamily: { headline: ["Playfair Display"], body: ["Plus Jakarta Sans"] },
+  }},
+};
+</script>
+<style>
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400; vertical-align: middle; }
+.tab-btn.active { color: #b80049; border-color: #b80049; font-weight: 700; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body class="bg-background text-on-surface font-body min-h-screen">
+
+<!-- Login overlay -->
+<div id="login-overlay" class="fixed inset-0 z-50 bg-background flex items-center justify-center p-4">
+  <div class="bg-surface-container-lowest border border-outline-variant/40 rounded-xl shadow-xl max-w-sm w-full p-8">
+    <div class="flex items-center gap-3 mb-6">
+      <img src="assets/logo.svg" alt="" class="h-10 w-10"/>
+      <div>
+        <h1 class="font-headline text-2xl text-primary">V Create Events</h1>
+        <p class="text-on-surface-variant text-sm">Admin Console</p>
+      </div>
+    </div>
+    <p class="text-sm text-on-surface-variant mb-4">Paste your admin token to continue. (Set in <code>backend/.env</code> as <code>ADMIN_TOKEN</code>.)</p>
+    <form id="login-form" class="space-y-3">
+      <input id="token-input" type="password" required placeholder="Admin token" class="w-full border border-outline-variant rounded-lg px-4 py-3 focus:outline-none focus:border-primary"/>
+      <button class="w-full bg-primary text-on-primary font-semibold py-3 rounded-lg hover:opacity-90">Sign in</button>
+      <p id="login-error" class="text-error text-sm text-center min-h-[20px]"></p>
+    </form>
+  </div>
+</div>
+
+<!-- App shell -->
+<div id="app" hidden>
+  <header class="bg-surface-container-lowest border-b border-outline-variant/40 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between h-16">
+      <a href="index.html" class="flex items-center gap-3">
+        <img src="assets/logo.svg" alt="" class="h-9 w-9"/>
+        <span class="font-headline text-xl text-primary">V Create Events <span class="text-on-surface-variant text-base">/ Admin</span></span>
+      </a>
+      <div class="flex items-center gap-2">
+        <a href="index.html" class="text-on-surface-variant hover:text-primary text-sm">View site →</a>
+        <button id="logout-btn" class="ml-4 text-on-surface-variant hover:text-error text-sm" title="Logout"><span class="material-symbols-outlined text-[20px]">logout</span></button>
+      </div>
+    </div>
+    <nav class="max-w-7xl mx-auto px-4 md:px-8 flex gap-6 border-t border-outline-variant/20 overflow-x-auto">
+      <button data-tab="themes" class="tab-btn active py-3 border-b-2 border-transparent text-sm uppercase tracking-wider whitespace-nowrap">Themes</button>
+      <button data-tab="vendors" class="tab-btn py-3 border-b-2 border-transparent text-sm uppercase tracking-wider whitespace-nowrap">Vendors</button>
+      <button data-tab="leads" class="tab-btn py-3 border-b-2 border-transparent text-sm uppercase tracking-wider whitespace-nowrap">Leads</button>
+      <button data-tab="newsletter" class="tab-btn py-3 border-b-2 border-transparent text-sm uppercase tracking-wider whitespace-nowrap">Newsletter</button>
+    </nav>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 md:px-8 py-8">
+
+    <!-- Themes panel -->
+    <section id="panel-themes" class="tab-panel">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h2 class="font-headline text-3xl text-primary">Themes</h2>
+          <p class="text-on-surface-variant text-sm">Jai Mala stage themes shown on the public Themes page.</p>
+        </div>
+        <button data-action="new-theme" class="bg-primary text-on-primary px-5 py-2.5 rounded-lg font-semibold hover:opacity-90 flex items-center gap-2">
+          <span class="material-symbols-outlined text-[20px]">add</span> New Theme
+        </button>
+      </div>
+      <div class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-container text-left text-on-surface-variant uppercase text-xs">
+            <tr><th class="px-4 py-3">Name</th><th class="px-4 py-3">Tagline</th><th class="px-4 py-3">Price (₹)</th><th class="px-4 py-3">Featured</th><th class="px-4 py-3">Active</th><th class="px-4 py-3 text-right">Actions</th></tr>
+          </thead>
+          <tbody id="themes-tbody"><tr><td colspan="6" class="text-center text-on-surface-variant py-8">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Vendors panel -->
+    <section id="panel-vendors" class="tab-panel" hidden>
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h2 class="font-headline text-3xl text-primary">Vendors</h2>
+          <p class="text-on-surface-variant text-sm">Bands, dance troupes, and DJs shown on the public Services page.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <select id="vendor-filter" class="border border-outline-variant rounded-lg px-3 py-2 bg-surface-container-lowest">
+            <option value="">All</option>
+            <option value="dance">Dance</option>
+            <option value="band">Band</option>
+            <option value="dj">DJ</option>
+          </select>
+          <button data-action="new-vendor" class="bg-primary text-on-primary px-5 py-2.5 rounded-lg font-semibold hover:opacity-90 flex items-center gap-2">
+            <span class="material-symbols-outlined text-[20px]">add</span> New Vendor
+          </button>
+        </div>
+      </div>
+      <div class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-container text-left text-on-surface-variant uppercase text-xs">
+            <tr><th class="px-4 py-3">Name</th><th class="px-4 py-3">Category</th><th class="px-4 py-3">Tagline</th><th class="px-4 py-3">Rating</th><th class="px-4 py-3">Active</th><th class="px-4 py-3 text-right">Actions</th></tr>
+          </thead>
+          <tbody id="vendors-tbody"><tr><td colspan="6" class="text-center text-on-surface-variant py-8">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Leads panel -->
+    <section id="panel-leads" class="tab-panel" hidden>
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h2 class="font-headline text-3xl text-primary">Leads</h2>
+          <p class="text-on-surface-variant text-sm">Consultation requests from all pages.</p>
+        </div>
+        <button data-action="export-leads" class="border border-primary text-primary px-4 py-2 rounded-lg hover:bg-primary/5 flex items-center gap-2">
+          <span class="material-symbols-outlined text-[20px]">download</span> Export CSV
+        </button>
+      </div>
+      <div class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-container text-left text-on-surface-variant uppercase text-xs">
+            <tr><th class="px-4 py-3">When</th><th class="px-4 py-3">Name</th><th class="px-4 py-3">Email</th><th class="px-4 py-3">Phone</th><th class="px-4 py-3">Source</th><th class="px-4 py-3">Message</th></tr>
+          </thead>
+          <tbody id="leads-tbody"><tr><td colspan="6" class="text-center text-on-surface-variant py-8">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Newsletter panel -->
+    <section id="panel-newsletter" class="tab-panel" hidden>
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h2 class="font-headline text-3xl text-primary">Newsletter</h2>
+          <p class="text-on-surface-variant text-sm">Email addresses captured from the Explore page form.</p>
+        </div>
+        <button data-action="export-newsletter" class="border border-primary text-primary px-4 py-2 rounded-lg hover:bg-primary/5 flex items-center gap-2">
+          <span class="material-symbols-outlined text-[20px]">download</span> Export CSV
+        </button>
+      </div>
+      <div class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-container text-left text-on-surface-variant uppercase text-xs">
+            <tr><th class="px-4 py-3">When</th><th class="px-4 py-3">Email</th></tr>
+          </thead>
+          <tbody id="newsletter-tbody"><tr><td colspan="2" class="text-center text-on-surface-variant py-8">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Generic edit modal -->
+<div id="edit-modal" class="fixed inset-0 z-50 bg-black/60 hidden items-center justify-center p-4">
+  <div class="bg-surface-container-lowest rounded-xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto">
+    <div class="flex items-center justify-between p-5 border-b border-outline-variant/30">
+      <h3 id="modal-title" class="font-headline text-2xl text-primary">Edit</h3>
+      <button data-close-modal class="material-symbols-outlined text-on-surface-variant hover:text-primary">close</button>
+    </div>
+    <form id="edit-form" class="p-5 space-y-4">
+      <div id="modal-fields"></div>
+      <p id="modal-error" class="text-error text-sm min-h-[20px]"></p>
+      <div class="flex gap-3 justify-end pt-2">
+        <button type="button" data-close-modal class="px-4 py-2 text-on-surface-variant hover:text-on-surface">Cancel</button>
+        <button type="submit" id="modal-save" class="bg-primary text-on-primary px-6 py-2 rounded-lg font-semibold hover:opacity-90">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="assets/api.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>

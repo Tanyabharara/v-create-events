@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Jai Mala Themes - V Create Events</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#ffe088",
+                    "outline": "#8f6f73",
+                    "tertiary-container": "#cca830",
+                    "on-tertiary-fixed-variant": "#574500",
+                    "tertiary-fixed-dim": "#e9c349",
+                    "error-container": "#ffdad6",
+                    "on-secondary-container": "#653900",
+                    "on-tertiary-fixed": "#241a00",
+                    "secondary": "#8b5000",
+                    "primary-container": "#e2165f",
+                    "on-primary-fixed": "#400014",
+                    "on-primary-fixed-variant": "#900038",
+                    "surface-container": "#f0eee6",
+                    "surface-container-high": "#eae8e0",
+                    "on-error": "#ffffff",
+                    "on-surface-variant": "#5b3f43",
+                    "error": "#ba1a1a",
+                    "inverse-on-surface": "#f3f1e9",
+                    "surface-dim": "#dcdad2",
+                    "primary": "#b80049",
+                    "on-secondary-fixed-variant": "#693c00",
+                    "on-background": "#1b1c17",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-container": "#fffbff",
+                    "surface-container-highest": "#e4e3db",
+                    "on-tertiary-container": "#4f3e00",
+                    "on-surface": "#1b1c17",
+                    "primary-fixed": "#ffd9de",
+                    "inverse-primary": "#ffb2be",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed": "#ffdcbe",
+                    "on-secondary-fixed": "#2c1600",
+                    "secondary-container": "#ff9800",
+                    "on-primary": "#ffffff",
+                    "tertiary": "#735c00",
+                    "surface-variant": "#e4e3db",
+                    "outline-variant": "#e4bdc2",
+                    "surface-bright": "#fbf9f1",
+                    "on-secondary": "#ffffff",
+                    "surface-tint": "#bc004b",
+                    "primary-fixed-dim": "#ffb2be",
+                    "surface": "#fbf9f1",
+                    "surface-container-low": "#f5f4ec",
+                    "inverse-surface": "#30312c",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#ffb870",
+                    "background": "#fbf9f1"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "stack-sm": "12px",
+                    "base": "8px",
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "stack-md": "24px",
+                    "container-max": "1280px",
+                    "stack-lg": "48px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Playfair Display"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Playfair Display"],
+                    "caption": ["Plus Jakarta Sans"],
+                    "display-lg": ["Playfair Display"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Playfair Display"],
+                    "label-md": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["40px", {"lineHeight": "48px", "fontWeight": "700"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "display-lg": ["56px", {"lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .gold-border {
+            border: 1px solid #D4AF37;
+        }
+        .glass-header {
+            backdrop-filter: blur(10px);
+        }
+        .text-shadow-gold {
+            text-shadow: 0 2px 4px rgba(212, 175, 55, 0.2);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<nav class="bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md text-primary dark:text-primary-fixed-dim border-b border-outline-variant/30 dark:border-outline/20 fixed top-0 w-full z-50 h-16 flex justify-between items-center px-margin-mobile md:px-margin-desktop">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary" data-icon="menu">menu</button>
+<a class="flex items-center gap-2 md:gap-3" href="index.html">
+<img alt="V Create Events" class="h-9 w-9 shrink-0" src="assets/logo.svg"/>
+<span class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim tracking-tight">V Create Events</span>
+</a>
+</div>
+<div class="hidden md:flex items-center gap-stack-lg">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors" href="index.html">Explore</a>
+<a class="font-label-md text-label-md text-primary font-bold" href="themes.html">Themes</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors" href="services.html">Services</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors" href="planner.html">Planner</a>
+</div>
+<button class="material-symbols-outlined text-primary" data-icon="search">search</button>
+</nav>
+<main class="pt-24 pb-32 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<!-- Hero Section -->
+<header class="mb-stack-lg text-center md:text-left">
+<span class="text-secondary font-label-md text-label-md uppercase tracking-[0.2em] mb-base block">Curated Experiences</span>
+<h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-stack-sm">Jai Mala Themes</h1>
+<p class="text-on-surface-variant font-body-lg text-body-lg max-w-2xl">
+                Elevate your exchange of garlands with our breathtaking stage designs and cinematic entries, blending royal tradition with contemporary grandeur.
+            </p>
+</header>
+<!-- Bento Grid Gallery (populated by assets/themes.js) -->
+<section id="themes-grid" class="grid grid-cols-1 md:grid-cols-12 gap-gutter min-h-[300px]">
+<div class="md:col-span-12 text-center text-on-surface-variant py-stack-lg">Loading themes…</div>
+</section>
+<!-- Consultation CTA Section -->
+<section class="mt-stack-lg bg-surface-container-high rounded-xl p-stack-lg flex flex-col md:flex-row items-center justify-between gap-stack-md border border-tertiary-container/30">
+<div class="max-w-xl text-center md:text-left">
+<h2 class="font-headline-md text-headline-md text-primary mb-base">Need a custom theme designed?</h2>
+<p class="text-on-surface-variant font-body-md text-body-md">Our expert designers can bring your unique vision to life. Schedule a personalized consultation to discuss your dream Jai Mala setup.</p>
+</div>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-10 py-[14px] rounded-full hover:bg-primary-container transition-all shadow-md hover:shadow-lg flex items-center gap-2 book-consultation" data-source="themes">
+<span>Book a Consultation</span>
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+</button>
+</section>
+</main>
+<!-- Footer / Contact -->
+<footer class="bg-surface-container-low border-t border-outline-variant/30 mt-stack-lg pt-stack-md pb-32 md:pb-stack-md px-margin-mobile md:px-margin-desktop">
+<div class="max-w-container-max mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-on-surface-variant">
+<div class="flex items-center gap-2">
+<img alt="" class="h-7 w-7" src="assets/logo.svg"/>
+<span class="font-headline-md text-primary">V Create Events</span>
+</div>
+<div class="text-sm md:text-right">
+<p><span class="font-bold">Vansh Bharara</span> · <a class="text-primary hover:underline" href="tel:+919871078782">+91 98710 78782</a></p>
+<p><span class="font-bold">Vineet Bharara</span> · <a class="text-primary hover:underline" href="tel:+919654157575">+91 96541 57575</a></p>
+</div>
+</div>
+</footer>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe md:hidden bg-surface shadow-[0_-4px_20px_rgba(45,41,38,0.04)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70" href="index.html">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-label-md text-label-md">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary bg-primary-fixed rounded-full px-4 py-1 scale-95 transition-transform duration-200" href="themes.html">
+<span class="material-symbols-outlined" data-icon="palette">palette</span>
+<span class="font-label-md text-label-md">Themes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70" href="services.html">
+<span class="material-symbols-outlined" data-icon="celebration">celebration</span>
+<span class="font-label-md text-label-md">Services</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70" href="planner.html">
+<span class="material-symbols-outlined" data-icon="event_note">event_note</span>
+<span class="font-label-md text-label-md">Planner</span>
+</a>
+</nav>
+<!-- Decorative Corner Motif -->
+<div class="fixed top-0 right-0 w-48 h-48 opacity-10 pointer-events-none">
+<svg class="fill-primary" viewbox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<path d="M44.7,-76.4C58.1,-69.2,69.2,-58.1,76.4,-44.7C83.7,-31.3,87.1,-15.7,86.6,-0.3C86.1,15,81.7,30.1,73.8,42.8C65.9,55.5,54.6,65.8,41.4,72.9C28.2,80,14.1,83.9,-0.6,84.9C-15.3,85.9,-30.5,83.9,-44,77.1C-57.5,70.3,-69.2,58.7,-76.3,45.1C-83.3,31.4,-85.7,15.7,-85.2,0.3C-84.7,-15.1,-81.3,-30.2,-73.4,-43.3C-65.5,-56.3,-53.1,-67.2,-39.3,-74.1C-25.5,-81,-12.7,-83.8,1.4,-86.2C15.5,-88.6,31.2,-83.6,44.7,-76.4Z" transform="translate(150 50)"></path>
+</svg>
+</div>
+<script>
+        // Micro-interaction for cards
+        document.querySelectorAll('section > div').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+                card.style.transition = 'transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Theme scroll animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('section > div').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+<script src="assets/api.js"></script>
+<script src="assets/themes.js"></script>
+<script src="assets/consultation.js"></script>
+</body></html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>V Create Events | Premium Wedding Planners</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#ffe088",
+                    "outline": "#8f6f73",
+                    "tertiary-container": "#cca830",
+                    "on-tertiary-fixed-variant": "#574500",
+                    "tertiary-fixed-dim": "#e9c349",
+                    "error-container": "#ffdad6",
+                    "on-secondary-container": "#653900",
+                    "on-tertiary-fixed": "#241a00",
+                    "secondary": "#8b5000",
+                    "primary-container": "#e2165f",
+                    "on-primary-fixed": "#400014",
+                    "on-primary-fixed-variant": "#900038",
+                    "surface-container": "#f0eee6",
+                    "surface-container-high": "#eae8e0",
+                    "on-error": "#ffffff",
+                    "on-surface-variant": "#5b3f43",
+                    "error": "#ba1a1a",
+                    "inverse-on-surface": "#f3f1e9",
+                    "surface-dim": "#dcdad2",
+                    "primary": "#b80049",
+                    "on-secondary-fixed-variant": "#693c00",
+                    "on-background": "#1b1c17",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-container": "#fffbff",
+                    "surface-container-highest": "#e4e3db",
+                    "on-tertiary-container": "#4f3e00",
+                    "on-surface": "#1b1c17",
+                    "primary-fixed": "#ffd9de",
+                    "inverse-primary": "#ffb2be",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed": "#ffdcbe",
+                    "on-secondary-fixed": "#2c1600",
+                    "secondary-container": "#ff9800",
+                    "on-primary": "#ffffff",
+                    "tertiary": "#735c00",
+                    "surface-variant": "#e4e3db",
+                    "outline-variant": "#e4bdc2",
+                    "surface-bright": "#fbf9f1",
+                    "on-secondary": "#ffffff",
+                    "surface-tint": "#bc004b",
+                    "primary-fixed-dim": "#ffb2be",
+                    "surface": "#fbf9f1",
+                    "surface-container-low": "#f5f4ec",
+                    "inverse-surface": "#30312c",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#ffb870",
+                    "background": "#fbf9f1"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "stack-sm": "12px",
+                    "base": "8px",
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "stack-md": "24px",
+                    "container-max": "1280px",
+                    "stack-lg": "48px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Playfair Display"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Playfair Display"],
+                    "caption": ["Plus Jakarta Sans"],
+                    "display-lg": ["Playfair Display"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Playfair Display"],
+                    "label-md": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["40px", {"lineHeight": "48px", "fontWeight": "700"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "display-lg": ["56px", {"lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #fbf9f1;
+            scroll-behavior: smooth;
+        }
+        .gold-border {
+            border: 1px solid #D4AF37;
+        }
+        .hero-gradient {
+            background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.6));
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface">
+<!-- TopAppBar -->
+<header class="bg-surface/80 backdrop-blur-md text-primary font-headline-md text-headline-md docked full-width top-0 border-b border-outline-variant/30 z-50 fixed h-16 w-full flex justify-between items-center px-margin-mobile md:px-margin-desktop">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary" data-icon="menu">menu</button>
+<a class="flex items-center gap-2 md:gap-3" href="index.html">
+<img alt="V Create Events" class="h-9 w-9 shrink-0" src="assets/logo.svg"/>
+<span class="font-headline-md text-headline-md text-primary tracking-tight">V Create Events</span>
+</a>
+</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-primary font-bold transition-colors font-label-md text-label-md" href="index.html">Explore</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors font-label-md text-label-md" href="themes.html">Themes</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors font-label-md text-label-md" href="services.html">Services</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors font-label-md text-label-md" href="planner.html">Planner</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary" data-icon="search">search</button>
+</div>
+</header>
+<main class="pt-16 pb-24">
+<!-- Hero Section: Grand Jai Mala -->
+<section class="relative h-[707px] w-full overflow-hidden mb-stack-lg">
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="A grand Indian wedding ceremony scene featuring the Jai Mala ritual under a majestic, floral-adorned mandap. Soft golden hour lighting illuminates the couple surrounded by marigold petals and opulent rose decorations. The background features traditional architectural details of a luxury palace in Rajasthan, with a palette of deep reds, vibrant golds, and cream white. The mood is celebratory, romantic, and extremely premium." src=""/>
+<div class="absolute inset-0 hero-gradient flex flex-col justify-end p-margin-mobile md:p-margin-desktop">
+<div class="max-w-container-max mx-auto w-full">
+<span class="text-tertiary-fixed font-label-md text-label-md uppercase tracking-widest mb-4 block">Royal Experiences</span>
+<h1 class="text-white font-display-lg text-headline-lg-mobile md:text-display-lg max-w-2xl mb-6">A Grand Jai Mala Symphony</h1>
+<p class="text-surface-variant font-body-lg text-body-lg max-w-xl mb-8">Elevate your most sacred moment with orchestrations of floral grandeur and traditional elegance.</p>
+<div class="flex flex-wrap gap-4">
+<button class="bg-primary hover:bg-on-primary-fixed-variant text-white px-8 py-3.5 rounded-lg font-label-md text-label-md transition-all shadow-lg book-consultation" data-source="explore-hero">Book Consultation</button>
+<button class="border gold-border text-white hover:bg-white/10 px-8 py-3.5 rounded-lg font-label-md text-label-md transition-all backdrop-blur-sm">Explore Gallery</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Categories Section -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-stack-lg">
+<div class="flex justify-between items-end mb-stack-md">
+<div>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Signature Themes</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Curated aesthetics for every ritual.</p>
+</div>
+<button class="text-primary font-label-md text-label-md flex items-center gap-2">View All <span class="material-symbols-outlined text-[16px]">arrow_forward</span></button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Haldi -->
+<div class="group relative overflow-hidden rounded-xl bg-white shadow-[0_4px_20px_rgba(45,41,38,0.04)] transition-transform hover:-translate-y-2">
+<div class="aspect-[4/5] overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A vibrant Haldi ceremony setup featuring bright yellow marigold strings draped over an elegant white seating area. The setting is an outdoor courtyard with sun-drenched lighting creating soft shadows. Accents of gold brass bowls and traditional turmeric paste elements are visible in the foreground. The visual style is fresh, joyful, and deeply rooted in Indian cultural richness." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3XGmOuEWw5thR9z20y45iAMG43hOrfbxcPXVB2M5xNu1dZHtr0bLrdb-qUMVIW66DfiDU3o-WKkRdw_vglg_k0ma5ZKYHWx_Pj5Xi_iE7Vp_2_aQxpEhQps8zmoteWCURhUMm7IBuarISRNmYaBo1ASCHpRkgMiisxCkrr4TmA4vZ6pW6q7gADMkzt1YlL_ZpNeTvF5pymq2gDrD3nw3RtErdH1R08GVgCds_tM7U3f4Urz8PysqUOLnG9cTKeWXpy4Y7fR6u4qc"/>
+</div>
+<div class="p-stack-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Radiant Haldi</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Sun-kissed celebrations with Marigold splendor.</p>
+<span class="text-primary font-label-md text-label-md">Explore Designs</span>
+</div>
+</div>
+<!-- Sangeet -->
+<div class="group relative overflow-hidden rounded-xl bg-white shadow-[0_4px_20px_rgba(45,41,38,0.04)] transition-transform hover:-translate-y-2">
+<div class="aspect-[4/5] overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A glamorous Sangeet stage design featuring thousands of twinkling fairy lights and deep purple orchid hangings. High-tech LED screens display subtle traditional patterns in the background. The lighting is moody and theatrical, highlighting a dance floor with reflective surfaces. The aesthetic is modern luxury blended with festive Indian celebration vibes." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXBSkyhdfFJLOgXYEBODqokt9w8y2Dv01cQd_S9IOs7kYaFQ2xmVBZ0IdGQL6K7YFd5FYvc4FR7g9jQCgE0RxOXqXUQH_j6ShJBF-_OuSEZOurZuGkbB57yPdI_GFTrkjhF5556XYTB8EzDF5wfaLTNj10TWLXEzV9btx-JMR023KOsaO9bguoZcZ6pQDlsD-MTOAC0ew3I2hLxJjx_boqojAWOsdBRmtMBmIXKq6_AapoYrHibpElVaEeSi5ohrpa9VCsaswCqPE"/>
+</div>
+<div class="p-stack-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Enchanted Sangeet</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Theatrical stages and rhythmic illumination.</p>
+<span class="text-primary font-label-md text-label-md">Explore Designs</span>
+</div>
+</div>
+<!-- Reception -->
+<div class="group relative overflow-hidden rounded-xl bg-white shadow-[0_4px_20px_rgba(45,41,38,0.04)] transition-transform hover:-translate-y-2">
+<div class="aspect-[4/5] overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A sophisticated wedding reception ballroom featuring long banquet tables with gold-rimmed glassware and crystal chandeliers. Large centerpieces of white roses and peonies add a classic touch. The color palette is cream, gold, and white, creating an atmosphere of timeless elegance and professional luxury. The lighting is warm and ambient, reflecting off polished surfaces." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDosNdVD2vhwPpPbZK6o-0Gx0rLh8bQOctdEHOpHd8pG4uHcPd4HrZI9ONkLe3nV9vIA0XiOOoDdRn8t1w6wnMSRxidgffNYa0QYF1c7gBco22Nyr2EBPWZcCdMCmBP-5GlLoGD798JrXPdTE_ErLclj8NJxa7VqUA6avCSqaGHHekm5oYNfS0laBlvnrgGX5sV4UHOillewhjwiCaY1BkdXymQL_2ZZo2X5yzH7-OT9sX6iitwkt_pnz9GtsGFiHPl9odPKs9H5_g"/>
+</div>
+<div class="p-stack-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Royal Reception</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Timeless elegance for your grand debut.</p>
+<span class="text-primary font-label-md text-label-md">Explore Designs</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Trending Now: Performances -->
+<section class="bg-surface-container py-stack-lg">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex flex-col items-center text-center mb-stack-lg">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2">Trending Now</h2>
+<div class="h-1 w-24 bg-primary mb-4"></div>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">Curated artists and high-octane performances that are redefining the modern Indian wedding.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+<!-- Live Band -->
+<div class="bg-white rounded-xl overflow-hidden flex flex-col md:flex-row shadow-lg">
+<div class="md:w-1/2 relative h-64 md:h-auto">
+<img class="w-full h-full object-cover" data-alt="A professional live music band performing at a high-end wedding event. The scene features a lead singer with a vintage microphone, a percussionist with traditional tablas, and a violinist. Soft purple and blue stage lights create a sophisticated jazz-fusion atmosphere. The mood is soulful and engaging, perfectly suited for a premium reception or cocktail hour." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQ0FJbPJ_6Xi1GixWyMVvlRmmr3vXBMxbRq20Bv-8FXi4Gtj1XkctDTsqR3fNSiHH8GNVM_5OwFC7EkdMXJv0mD7-Hst1bMEAoguzMTCe-x7iq-wL266h8Y-WGjwq2qDrsv8Yq-FSYitVp2KRvBGBj8IPXgWdvlc7FJ1CN8Se6sL-yIWNBKKxRZOzX2jRRKe2w1v00HmOqlrKfYFxCSKUp9Oyu-dOp3iSdPVYhhe-rQdEixpIbAlkACwBQGRFhdM4V12azn-0GuL0"/>
+<div class="absolute top-4 left-4 bg-primary text-white text-[10px] font-bold px-2 py-1 rounded uppercase tracking-tighter">Live Music</div>
+</div>
+<div class="md:w-1/2 p-stack-md flex flex-col justify-center">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">The Sufi Collective</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">A soul-stirring blend of traditional Sufi melodies and modern orchestral arrangements.</p>
+<div class="flex items-center justify-between mt-auto">
+<span class="font-label-md text-label-md text-secondary">Available for Dec</span>
+<button class="material-symbols-outlined text-primary bg-primary-fixed p-2 rounded-full" data-icon="play_arrow">play_arrow</button>
+</div>
+</div>
+</div>
+<!-- Dance Troupe -->
+<div class="bg-white rounded-xl overflow-hidden flex flex-col md:flex-row shadow-lg">
+<div class="md:w-1/2 relative h-64 md:h-auto">
+<img class="w-full h-full object-cover" data-alt="An energetic Bollywood dance troupe performing on a colorful stage. Dancers are wearing shimmering traditional costumes with vibrant fabrics and heavy embroidery. The shot captures a dynamic dance pose with motion blur in the background, conveying energy and excitement. Bright, multi-colored stage lights fill the scene with a celebratory glow." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfoH8zOAKjgoiHIRC5iaKpVXvyhO2k5CtTuCPhftJ6yY-fFfkNdWLTIKIFrNv6B_yNQt2CKRdy1GcRjn-dsk6EI5ssiXcIx9051_Gr_Bq7ovmfZMoFci64qhQfd266U-bwSlf-KTFBz79G4jjYjjlV6uOXIHddRppJmEL8ZhmUxFaYlfBIpftIM-Bs3jM2I_EG-eJSilcsdgOqrZgFDMi83pbRBYq1KubOFiSxhnkvcj0VRUylnH4kQNXm3AMgco6qfvnLfjFpVwA"/>
+<div class="absolute top-4 left-4 bg-secondary-container text-on-secondary-container text-[10px] font-bold px-2 py-1 rounded uppercase tracking-tighter">Dance Show</div>
+</div>
+<div class="md:w-1/2 p-stack-md flex flex-col justify-center">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Bollywood Mystics</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">High-energy choreography that brings the silver screen magic to your Sangeet stage.</p>
+<div class="flex items-center justify-between mt-auto">
+<span class="font-label-md text-label-md text-secondary">Highly Recommended</span>
+<button class="material-symbols-outlined text-primary bg-primary-fixed p-2 rounded-full" data-icon="play_arrow">play_arrow</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Newsletter / Contact Teaser -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg">
+<div class="bg-primary-container rounded-3xl p-stack-lg text-white flex flex-col md:flex-row items-center justify-between gap-8">
+<div class="max-w-xl text-center md:text-left">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-4">Start Your Royal Journey</h2>
+<p class="font-body-lg text-body-lg opacity-90">Book a private consultation with our head planners and begin crafting your dream wedding today.</p>
+</div>
+<div class="flex flex-col sm:flex-row gap-4 w-full md:w-auto" data-newsletter-container>
+<input class="bg-white/20 border border-white/40 rounded-lg px-6 py-4 font-body-md text-body-md placeholder:text-white/60 focus:outline-none focus:bg-white/30 transition-all text-white w-full md:w-64" placeholder="Email Address" type="email"/>
+<button class="bg-white text-primary font-label-md text-label-md px-8 py-4 rounded-lg hover:bg-surface-container-low transition-all shadow-xl whitespace-nowrap" data-newsletter-trigger>Get Started</button>
+<p class="text-sm text-white/90 w-full sm:w-auto sm:self-center min-h-[20px]" data-newsletter-status></p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer / Contact -->
+<footer class="bg-surface-container-low border-t border-outline-variant/30 mt-stack-lg pt-stack-md pb-32 md:pb-stack-md px-margin-mobile md:px-margin-desktop">
+<div class="max-w-container-max mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-on-surface-variant">
+<div class="flex items-center gap-2">
+<img alt="" class="h-7 w-7" src="assets/logo.svg"/>
+<span class="font-headline-md text-primary">V Create Events</span>
+</div>
+<div class="text-sm md:text-right">
+<p><span class="font-bold">Vansh Bharara</span> · <a class="text-primary hover:underline" href="tel:+919871078782">+91 98710 78782</a></p>
+<p><span class="font-bold">Vineet Bharara</span> · <a class="text-primary hover:underline" href="tel:+919654157575">+91 96541 57575</a></p>
+</div>
+</div>
+</footer>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe md:max-w-7xl md:left-1/2 md:-translate-x-1/2 bg-surface rounded-t-xl shadow-lg md:hidden">
+<a class="flex flex-col items-center justify-center text-primary bg-primary-fixed rounded-full px-4 py-1 transition-transform duration-200 active:scale-95" href="index.html">
+<span class="material-symbols-outlined" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-md text-label-md">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:bg-primary-container/20 transition-transform duration-200 active:scale-95" href="themes.html">
+<span class="material-symbols-outlined" data-icon="palette">palette</span>
+<span class="font-label-md text-label-md">Themes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:bg-primary-container/20 transition-transform duration-200 active:scale-95" href="services.html">
+<span class="material-symbols-outlined" data-icon="celebration">celebration</span>
+<span class="font-label-md text-label-md">Services</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:bg-primary-container/20 transition-transform duration-200 active:scale-95" href="planner.html">
+<span class="material-symbols-outlined" data-icon="event_note">event_note</span>
+<span class="font-label-md text-label-md">Planner</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for smooth reveal on scroll
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('opacity-100', 'translate-y-0');
+                        entry.target.classList.remove('opacity-0', 'translate-y-8');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-8');
+                observer.observe(section);
+            });
+        });
+    </script>
+<script src="assets/api.js"></script>
+<script src="assets/newsletter.js"></script>
+<script src="assets/consultation.js"></script>
+</body></html>

@@ -1,0 +1,19 @@
+# Netlify config — Netlify reads this whether you drag-drop or connect via GitHub.
+[build]
+  publish = "."
+  # No build command needed — pure static HTML/CSS/JS.
+
+# Block public access to /backend/* (no secrets there since .env is gitignored,
+# but no reason to expose the Python source on the public CDN either).
+[[redirects]]
+  from = "/backend/*"
+  status = 404
+  force = true
+
+# Security headers — basic hardening.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="V Create Events">
+  <defs>
+    <linearGradient id="vce-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b80049"/>
+      <stop offset="100%" stop-color="#900038"/>
+    </linearGradient>
+  </defs>
+  <circle cx="40" cy="40" r="37" fill="url(#vce-bg)" stroke="#cca830" stroke-width="2"/>
+  <text x="40" y="56" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-size="46" font-weight="700" fill="#ffffff" letter-spacing="-2">V</text>
+  <circle cx="40" cy="68" r="2" fill="#ffe088"/>
+</svg>

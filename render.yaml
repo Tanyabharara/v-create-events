@@ -1,0 +1,30 @@
+# Render Blueprint — declarative deploy config.
+# When you point Render at this repo (Blueprint mode), it reads this file and
+# provisions the backend automatically. You'll still set secret env vars in the
+# Render dashboard (they're marked sync: false below so Render prompts for them).
+services:
+  - type: web
+    name: vcreateevents-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: RESEND_API_KEY
+        sync: false
+      - key: NOTIFY_EMAIL
+        value: tanyabharara2003@gmail.com
+      - key: FROM_EMAIL
+        value: V Create Events <onboarding@resend.dev>
+      - key: ADMIN_TOKEN
+        sync: false
+      - key: ALLOWED_ORIGINS
+        # Permissive until your Netlify URL is known. Tighten to the Netlify URL
+        # once the frontend is deployed.
+        value: "*"
+      - key: DATABASE_URL
+        # SQLite on Render free tier is ephemeral (wipes on restart).
+        # Migrate to Neon Postgres before going live with real users.
+        value: sqlite:///./vcreateevents.db

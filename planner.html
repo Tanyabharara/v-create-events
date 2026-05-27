@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>V Create Events | Wedding Planner Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .floral-accent {
+            background-image: radial-gradient(circle at 2px 2px, rgba(184, 0, 73, 0.05) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+        /* Custom scrollbar for a cleaner look */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #fbf9f1; }
+        ::-webkit-scrollbar-thumb { background: #e4bdc2; border-radius: 10px; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#ffe088",
+                        "outline": "#8f6f73",
+                        "tertiary-container": "#cca830",
+                        "on-tertiary-fixed-variant": "#574500",
+                        "tertiary-fixed-dim": "#e9c349",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#653900",
+                        "on-tertiary-fixed": "#241a00",
+                        "secondary": "#8b5000",
+                        "primary-container": "#e2165f",
+                        "on-primary-fixed": "#400014",
+                        "on-primary-fixed-variant": "#900038",
+                        "surface-container": "#f0eee6",
+                        "surface-container-high": "#eae8e0",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#5b3f43",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#f3f1e9",
+                        "surface-dim": "#dcdad2",
+                        "primary": "#b80049",
+                        "on-secondary-fixed-variant": "#693c00",
+                        "on-background": "#1b1c17",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-container": "#fffbff",
+                        "surface-container-highest": "#e4e3db",
+                        "on-tertiary-container": "#4f3e00",
+                        "on-surface": "#1b1c17",
+                        "primary-fixed": "#ffd9de",
+                        "inverse-primary": "#ffb2be",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#ffdcbe",
+                        "on-secondary-fixed": "#2c1600",
+                        "secondary-container": "#ff9800",
+                        "on-primary": "#ffffff",
+                        "tertiary": "#735c00",
+                        "surface-variant": "#e4e3db",
+                        "outline-variant": "#e4bdc2",
+                        "surface-bright": "#fbf9f1",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#bc004b",
+                        "primary-fixed-dim": "#ffb2be",
+                        "surface": "#fbf9f1",
+                        "surface-container-low": "#f5f4ec",
+                        "inverse-surface": "#30312c",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#ffb870",
+                        "background": "#fbf9f1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "stack-sm": "12px",
+                        "base": "8px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "stack-md": "24px",
+                        "container-max": "1280px",
+                        "stack-lg": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Playfair Display"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Playfair Display"],
+                        "caption": ["Plus Jakarta Sans"],
+                        "display-lg": ["Playfair Display"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "label-md": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg": ["40px", { "lineHeight": "48px", "fontWeight": "700" }],
+                        "caption": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "display-lg": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md floral-accent min-h-screen">
+<!-- TopAppBar -->
+<nav class="bg-surface/80 backdrop-blur-md text-primary font-headline-md text-headline-md docked full-width top-0 border-b border-outline-variant/30 flex justify-between items-center px-margin-mobile md:px-margin-desktop w-full z-50 h-16 sticky">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined p-2 hover:bg-surface-container-low rounded-full transition-colors">menu</button>
+<a class="flex items-center gap-2 md:gap-3" href="index.html">
+<img alt="V Create Events" class="h-9 w-9 shrink-0" src="assets/logo.svg"/>
+<span class="font-headline-md text-headline-md text-primary tracking-tight">V Create Events</span>
+</a>
+</div>
+<div class="flex items-center gap-2">
+<button class="material-symbols-outlined p-2 hover:bg-surface-container-low rounded-full transition-colors">search</button>
+<div class="hidden md:flex gap-6 ml-6">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors" href="index.html">Explore</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors" href="themes.html">Themes</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors" href="services.html">Services</a>
+<a class="font-label-md text-label-md text-primary font-bold" href="planner.html">Planner</a>
+</div>
+</div>
+</nav>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg">
+<!-- Header & Welcome -->
+<header class="mb-stack-lg flex flex-col md:flex-row md:items-end justify-between gap-gutter">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary mb-2">My Wedding Journey</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Aarav &amp; Meera • December 24, 2024</p>
+</div>
+<div class="flex gap-4">
+<button class="bg-primary text-on-primary px-6 py-3.5 rounded-xl font-label-md text-label-md shadow-lg hover:bg-primary-container transition-all flex items-center gap-2">
+                    Finalize Booking <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</header>
+<!-- Bento Grid Dashboard -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Main Timeline Column -->
+<section class="md:col-span-8 space-y-gutter">
+<!-- Timeline Visualization -->
+<div class="bg-surface-container-lowest p-stack-md rounded-xl shadow-[0_4px_20px_rgba(45,41,38,0.04)] border border-outline-variant/20">
+<div class="flex items-center justify-between mb-stack-md">
+<h2 class="font-headline-md text-headline-md text-primary">Planning Timeline</h2>
+<span class="text-secondary font-label-md text-label-md">75% Complete</span>
+</div>
+<div class="relative py-8">
+<div class="absolute top-1/2 left-0 w-full h-0.5 bg-outline-variant/30 -translate-y-1/2"></div>
+<div class="flex justify-between relative">
+<!-- Completed Step -->
+<div class="flex flex-col items-center gap-2 bg-background z-10 px-2">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container shadow-md">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Venue</span>
+</div>
+<!-- Active Step -->
+<div class="flex flex-col items-center gap-2 bg-background z-10 px-2">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary shadow-lg ring-4 ring-primary-fixed">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">celebration</span>
+</div>
+<span class="font-label-md text-label-md text-primary font-bold">Services</span>
+</div>
+<!-- Upcoming Step -->
+<div class="flex flex-col items-center gap-2 bg-background z-10 px-2">
+<div class="w-10 h-10 rounded-full border-2 border-outline-variant flex items-center justify-center text-outline-variant">
+<span class="material-symbols-outlined">palette</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Attire</span>
+</div>
+<!-- Upcoming Step -->
+<div class="flex flex-col items-center gap-2 bg-background z-10 px-2">
+<div class="w-10 h-10 rounded-full border-2 border-outline-variant flex items-center justify-center text-outline-variant">
+<span class="material-symbols-outlined">restaurant</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Tasting</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Booked Services (Grid) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter">
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(45,41,38,0.04)] border border-outline-variant/20 hover:shadow-md transition-shadow group">
+<div class="h-48 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A professional live music performance featuring traditional Indian instruments and modern amplifiers on a stage decorated with warm golden lights. The atmosphere is intimate and spiritual, capturing the essence of a high-end Sufi musical evening. Rich mahogany wood textures and soft amber glows dominate the scene, reflecting a celebratory and premium wedding service aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuASX8_wieEqIItmmW8I_owpWf4494q4mn0r-LSLrJCl95rGBflx4JSRiWW9tRoA32qJTtFyE4CBCHHmtn2I9cKqIiW0JYE208UT9wcUAu7mQa_12OHP2iMx-mO5NjHO5OQTcsvuzAvNKvVc39J1RpglUjVyeB9ldG2gYZiU3Yzgj5uY4Csc-7LaKSNAepqefpOzReHZauqTAHp5HVjCHkalT27TEwDRSRu5UwjYufFbz8x1bg9wukyuouu57hgwO3Bbnphok90u7Ak"/>
+<div class="absolute top-4 left-4 bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-caption font-label-md">Confirmed</div>
+</div>
+<div class="p-stack-md">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Sufi Night Band</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Evening Reception • 7:00 PM</p>
+<div class="flex justify-between items-center">
+<span class="text-primary font-label-md">₹1,25,000</span>
+<button class="text-primary material-symbols-outlined p-2 hover:bg-primary-fixed rounded-full">more_vert</button>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(45,41,38,0.04)] border border-outline-variant/20 hover:shadow-md transition-shadow group">
+<div class="h-48 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A lavishly decorated outdoor wedding catering area featuring tiered brass platters of gourmet fusion appetizers. The lighting is bright and festive, highlighting a sophisticated cream and gold color palette. In the background, elegant chefs in pristine white uniforms are seen against a lush green backdrop, evoking a professional and luxurious culinary experience." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<div class="absolute top-4 left-4 bg-tertiary-container text-on-tertiary-container px-3 py-1 rounded-full text-caption font-label-md">Pending Review</div>
+</div>
+<div class="p-stack-md">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">The Grand Cuisine</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Multi-cuisine Buffet • 800 Pax</p>
+<div class="flex justify-between items-center">
+<span class="text-primary font-label-md">₹8,50,000</span>
+<button class="text-primary material-symbols-outlined p-2 hover:bg-primary-fixed rounded-full">more_vert</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Theme Selection Detail -->
+<div class="bg-surface-container-high rounded-xl p-stack-md border-l-4 border-secondary shadow-[0_4px_20px_rgba(45,41,38,0.04)]">
+<div class="flex flex-col md:flex-row gap-gutter">
+<div class="w-full md:w-48 h-48 rounded-lg overflow-hidden shrink-0 shadow-inner">
+<img class="w-full h-full object-cover" data-alt="Close-up of vibrant marigold flower arrangements and gold-dipped floral motifs specifically designed for a Haldi ceremony. The image is saturated with deep oranges, bright yellows, and metallic gold accents. The lighting is warm and joyful, capturing the rich cultural texture and opulent celebratory mood of a modern Indian wedding theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAC8-2BiAAth6_mXM8oiTiPs4lyo_mrOR5lwVPfC8ptUb0fKBneYmDoi4xF9QHJvXgdGhqjuy3aYCbAWw1JJypwQ9ugtreYDukCbHxRntVVFr2OqfLTXoNGAtyBUHVGnb0K8GLXPQu5WpcSH_3S2hgcaG5m2AlzlSYe6U4BIn5FrE_-Slrr677foMKgYB28HvM702JBd2xtbAJsWKzOCLre0xUppTBe8kpX0LubbD49jACuP368HZxLxrZ6NlAM__m5fqSLEIxlUcw"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-headline-md text-secondary">Active Theme: Golden Haldi</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">A sun-drenched palette of turmeric yellow and brilliant marigold, accented with antique gold finishes and jasmine-infused hangings.</p>
+</div>
+<span class="bg-secondary-container text-on-secondary-container p-2 rounded-full material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">palette</span>
+</div>
+<div class="mt-6 flex flex-wrap gap-2">
+<span class="bg-surface px-4 py-1.5 rounded-full border border-outline-variant text-caption text-on-surface-variant">Marigold Decor</span>
+<span class="bg-surface px-4 py-1.5 rounded-full border border-outline-variant text-caption text-on-surface-variant">Brass Accessories</span>
+<span class="bg-surface px-4 py-1.5 rounded-full border border-outline-variant text-caption text-on-surface-variant">Yellow Silk Drapes</span>
+<button class="ml-auto text-primary font-label-md flex items-center gap-1 hover:underline">Change Theme <span class="material-symbols-outlined text-[18px]">edit</span></button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Sidebar Column -->
+<aside class="md:col-span-4 space-y-gutter">
+<!-- Profile & Summary Card -->
+<div class="bg-surface-container-highest rounded-xl p-stack-md flex flex-col items-center text-center border border-outline-variant/30">
+<div class="w-24 h-24 rounded-full border-4 border-primary p-1 mb-4 shadow-xl">
+<img alt="Aarav Sharma" class="w-full h-full object-cover rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjJXZB8_zZ-ZxkfDHEfqUO83BLVnbi1muhntNaUHd_SYaWrkGscVXDD7Huwipssskbl5qXEQXOGc9D1hWd71M5Fd1wZHpGgN_P9o_g1BYWbPFFjNnRjweQWvEr2eZ9n4ATiknXlyrcp4tahfpq31lbfVlUzvOwDLviz-SmdXm8UpLsQGXDxj-TAnvlOGPdjI9DbdtGlN4zx5z8mSi-HKb7Ut3kJOVEm5uzzhbg4IEzwaD2kS51igolSR9iaepUN--xZK2nRenxjTk"/>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Aarav Sharma</h3>
+<p class="text-primary font-label-md mb-6">Platinum Member</p>
+<div class="w-full space-y-3">
+<div class="flex justify-between text-body-md">
+<span class="text-on-surface-variant">Budget Spent</span>
+<span class="font-bold">₹15,40,000</span>
+</div>
+<div class="w-full bg-surface h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[65%]"></div>
+</div>
+<div class="flex justify-between text-body-md">
+<span class="text-on-surface-variant">Total Budget</span>
+<span class="text-on-surface-variant">₹25,00,000</span>
+</div>
+</div>
+</div>
+<!-- Consultant Chat Widget -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-lg border border-primary/20">
+<div class="bg-primary p-4 text-on-primary flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="relative">
+<span class="material-symbols-outlined bg-white/20 p-2 rounded-full">support_agent</span>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-primary"></div>
+</div>
+<div>
+<h4 class="font-label-md text-label-md">Ishita Kapur</h4>
+<p class="text-[10px] opacity-80 uppercase tracking-widest">Lead Planner</p>
+</div>
+</div>
+<button class="material-symbols-outlined">call</button>
+</div>
+<div class="p-4 h-64 flex flex-col gap-3 overflow-y-auto floral-accent">
+<div class="bg-surface-container-high p-3 rounded-lg rounded-tl-none self-start max-w-[85%] text-body-md shadow-sm">
+                            Namaste Aarav! I've updated the Sufi Night Band availability. Looking good for the 24th!
+                        </div>
+<div class="bg-primary-container text-on-primary-container p-3 rounded-lg rounded-tr-none self-end max-w-[85%] text-body-md shadow-sm">
+                            That's great news, Ishita. What about the catering review?
+                        </div>
+<div class="bg-surface-container-high p-3 rounded-lg rounded-tl-none self-start max-w-[85%] text-body-md shadow-sm">
+                            They sent the final menu today. Just uploaded it to your 'Services' tab.
+                        </div>
+</div>
+<div class="p-3 border-t border-outline-variant/30 flex gap-2">
+<input class="flex-1 bg-surface border-none focus:ring-1 focus:ring-primary rounded-lg text-body-md" placeholder="Type a message..." type="text"/>
+<button class="bg-primary text-on-primary p-2 rounded-lg material-symbols-outlined shadow-md">send</button>
+</div>
+</div>
+<!-- Calendar Peek -->
+<div class="bg-surface-container-lowest p-stack-md rounded-xl shadow-[0_4px_20px_rgba(45,41,38,0.04)] border border-outline-variant/20">
+<h4 class="font-label-md text-label-md text-on-surface-variant mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">event</span> Upcoming Events
+                    </h4>
+<ul class="space-y-4">
+<li class="flex gap-4">
+<div class="bg-secondary-container text-on-secondary-container w-12 h-12 rounded-lg flex flex-col items-center justify-center shrink-0">
+<span class="text-[10px] uppercase font-bold">Nov</span>
+<span class="font-bold">12</span>
+</div>
+<div>
+<p class="font-label-md text-label-md">Final Tasting</p>
+<p class="text-caption text-on-surface-variant">The Grand Palace • 4:00 PM</p>
+</div>
+</li>
+<li class="flex gap-4 opacity-60">
+<div class="bg-surface-container-high text-on-surface-variant w-12 h-12 rounded-lg flex flex-col items-center justify-center shrink-0">
+<span class="text-[10px] uppercase font-bold">Nov</span>
+<span class="font-bold">20</span>
+</div>
+<div>
+<p class="font-label-md text-label-md">Invite Dispatch</p>
+<p class="text-caption text-on-surface-variant">Courier Services • Morning</p>
+</div>
+</li>
+</ul>
+<button class="w-full mt-6 py-2 border border-outline text-primary font-label-md rounded-lg hover:bg-primary-fixed/30 transition-colors">View Full Calendar</button>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer / Contact -->
+<footer class="bg-surface-container-low border-t border-outline-variant/30 mt-stack-lg pt-stack-md pb-32 md:pb-stack-md px-margin-mobile md:px-margin-desktop">
+<div class="max-w-container-max mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-on-surface-variant">
+<div class="flex items-center gap-2">
+<img alt="" class="h-7 w-7" src="assets/logo.svg"/>
+<span class="font-headline-md text-primary">V Create Events</span>
+</div>
+<div class="text-sm md:text-right">
+<p><span class="font-bold">Vansh Bharara</span> · <a class="text-primary hover:underline" href="tel:+919871078782">+91 98710 78782</a></p>
+<p><span class="font-bold">Vineet Bharara</span> · <a class="text-primary hover:underline" href="tel:+919654157575">+91 96541 57575</a></p>
+</div>
+</div>
+</footer>
+<!-- NavigationDrawer (Simulated side nav logic) -->
+<!-- (Hidden by default, triggered by menu icon) -->
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-surface shadow-lg rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70" href="index.html">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-label-md text-label-md">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70" href="themes.html">
+<span class="material-symbols-outlined">palette</span>
+<span class="font-label-md text-label-md">Themes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70" href="services.html">
+<span class="material-symbols-outlined">celebration</span>
+<span class="font-label-md text-label-md">Services</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary bg-primary-fixed rounded-full px-4 py-1 scale-95 transition-transform duration-200" href="planner.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">event_note</span>
+<span class="font-label-md text-label-md">Planner</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interactions
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('mousedown', () => el.style.transform = 'scale(0.95)');
+            el.addEventListener('mouseup', () => el.style.transform = 'scale(1)');
+            el.addEventListener('mouseleave', () => el.style.transform = 'scale(1)');
+        });
+
+        // Chat auto-scroll simulation
+        const chatBox = document.querySelector('.overflow-y-auto');
+        if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
+    </script>
+</body></html>
