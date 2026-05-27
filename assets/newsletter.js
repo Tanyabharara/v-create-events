@@ -3,7 +3,7 @@
 // auto-detect by looking for an element with data-newsletter-trigger.
 
 (function () {
-  async function submitEmail(email, statusEl, buttonEl) {
+  async function submitEmail(email, statusEl, buttonEl, honeypot) {
     const original = buttonEl ? buttonEl.textContent : "";
     if (buttonEl) {
       buttonEl.disabled = true;
@@ -13,7 +13,7 @@
       const resp = await fetch(`${window.RV_API_BASE}/newsletter`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, company: honeypot || "" }),
       });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       if (statusEl) {
@@ -48,7 +48,8 @@
           }
           return;
         }
-        submitEmail(email, status, button);
+        const honeypot = container.querySelector("[data-newsletter-honeypot]")?.value || "";
+        submitEmail(email, status, button, honeypot);
       });
     });
   });

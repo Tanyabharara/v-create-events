@@ -10,6 +10,8 @@ class Settings(BaseSettings):
     allowed_origins: str = "null,http://localhost:5500,http://127.0.0.1:5500"
     database_url: str = "sqlite:///./vcreateevents.db"
     admin_token: str = ""
+    jwt_secret: str = ""  # sign couple session tokens; required for /auth/* to work
+    jwt_expire_days: int = 30
 
     @property
     def origins_list(self) -> list[str]:

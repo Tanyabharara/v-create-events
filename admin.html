@@ -4,6 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Admin · V Create Events</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
@@ -69,6 +70,7 @@ tailwind.config = {
     <nav class="max-w-7xl mx-auto px-4 md:px-8 flex gap-6 border-t border-outline-variant/20 overflow-x-auto">
       <button data-tab="themes" class="tab-btn active py-3 border-b-2 border-transparent text-sm uppercase tracking-wider whitespace-nowrap">Themes</button>
       <button data-tab="vendors" class="tab-btn py-3 border-b-2 border-transparent text-sm uppercase tracking-wider whitespace-nowrap">Vendors</button>
+      <button data-tab="couples" class="tab-btn py-3 border-b-2 border-transparent text-sm uppercase tracking-wider whitespace-nowrap">Couples</button>
       <button data-tab="leads" class="tab-btn py-3 border-b-2 border-transparent text-sm uppercase tracking-wider whitespace-nowrap">Leads</button>
       <button data-tab="newsletter" class="tab-btn py-3 border-b-2 border-transparent text-sm uppercase tracking-wider whitespace-nowrap">Newsletter</button>
     </nav>
@@ -126,6 +128,27 @@ tailwind.config = {
       </div>
     </section>
 
+    <!-- Couples panel -->
+    <section id="panel-couples" class="tab-panel" hidden>
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h2 class="font-headline text-3xl text-primary">Couples</h2>
+          <p class="text-on-surface-variant text-sm">Manage wedding profiles, bookings, and chat with each couple.</p>
+        </div>
+        <button data-action="new-couple" class="bg-primary text-on-primary px-5 py-2.5 rounded-lg font-semibold hover:opacity-90 flex items-center gap-2">
+          <span class="material-symbols-outlined text-[20px]">add</span> New Couple
+        </button>
+      </div>
+      <div class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="bg-surface-container text-left text-on-surface-variant uppercase text-xs">
+            <tr><th class="px-4 py-3">Name</th><th class="px-4 py-3">Email</th><th class="px-4 py-3">Phone</th><th class="px-4 py-3">Wedding date</th><th class="px-4 py-3">Joined</th><th class="px-4 py-3 text-right">Manage</th></tr>
+          </thead>
+          <tbody id="couples-tbody"><tr><td colspan="6" class="text-center text-on-surface-variant py-8">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
     <!-- Leads panel -->
     <section id="panel-leads" class="tab-panel" hidden>
       <div class="flex items-center justify-between mb-6">
@@ -171,6 +194,85 @@ tailwind.config = {
   </main>
 </div>
 
+<!-- Couple detail overlay (full management view for one couple) -->
+<div id="couple-overlay" class="fixed inset-0 z-50 bg-black/60 hidden items-start justify-center p-4 overflow-y-auto">
+  <div class="bg-surface-container-lowest rounded-xl shadow-2xl max-w-5xl w-full my-4 mb-20">
+    <header class="flex items-center justify-between p-5 border-b border-outline-variant/30 sticky top-0 bg-surface-container-lowest rounded-t-xl z-10">
+      <div>
+        <h3 class="font-headline text-2xl text-primary" id="cd-name">—</h3>
+        <p class="text-sm text-on-surface-variant"><span id="cd-email">—</span><span id="cd-phone-wrap" hidden> · <span id="cd-phone">—</span></span></p>
+      </div>
+      <button data-close-couple class="material-symbols-outlined text-on-surface-variant hover:text-primary text-3xl">close</button>
+    </header>
+
+    <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+      <!-- Wedding Profile section -->
+      <section>
+        <h4 class="font-headline text-xl text-primary mb-3">Wedding Profile</h4>
+        <form id="cd-wedding-form" class="space-y-3">
+          <label class="block"><span class="text-sm text-on-surface-variant">Partner's name</span>
+            <input name="partner_name" maxlength="120" class="w-full mt-1 border border-outline-variant rounded-lg px-3 py-2 focus:outline-none focus:border-primary"/>
+          </label>
+          <label class="block"><span class="text-sm text-on-surface-variant">Wedding date</span>
+            <input name="wedding_date" type="date" class="w-full mt-1 border border-outline-variant rounded-lg px-3 py-2 focus:outline-none focus:border-primary"/>
+          </label>
+          <label class="block"><span class="text-sm text-on-surface-variant">Total budget (₹)</span>
+            <input name="total_budget_inr" type="number" min="0" class="w-full mt-1 border border-outline-variant rounded-lg px-3 py-2 focus:outline-none focus:border-primary"/>
+          </label>
+          <label class="block"><span class="text-sm text-on-surface-variant">Active theme</span>
+            <select name="active_theme_id" id="cd-theme-select" class="w-full mt-1 border border-outline-variant rounded-lg px-3 py-2 focus:outline-none focus:border-primary">
+              <option value="">— None —</option>
+            </select>
+          </label>
+          <label class="block"><span class="text-sm text-on-surface-variant">Lead planner</span>
+            <select name="lead_planner_name" class="w-full mt-1 border border-outline-variant rounded-lg px-3 py-2 focus:outline-none focus:border-primary">
+              <option>Vansh Bharara</option>
+              <option>Vineet Bharara</option>
+            </select>
+          </label>
+          <label class="block"><span class="text-sm text-on-surface-variant">Notes</span>
+            <textarea name="notes" rows="2" maxlength="2000" class="w-full mt-1 border border-outline-variant rounded-lg px-3 py-2 focus:outline-none focus:border-primary resize-none"></textarea>
+          </label>
+          <button class="bg-primary text-on-primary px-5 py-2 rounded-lg font-semibold hover:opacity-90 w-full">Save profile</button>
+          <p id="cd-wedding-status" class="text-sm text-secondary text-center min-h-[20px]"></p>
+        </form>
+      </section>
+
+      <!-- Chat section -->
+      <section>
+        <h4 class="font-headline text-xl text-primary mb-3">Chat</h4>
+        <div id="cd-messages" class="h-96 overflow-y-auto bg-surface-container p-4 rounded-lg flex flex-col gap-2 border border-outline-variant/30">
+          <div class="text-on-surface-variant text-sm text-center">Loading…</div>
+        </div>
+        <form id="cd-reply-form" class="mt-3 flex gap-2">
+          <input id="cd-reply-input" required placeholder="Type a reply…" class="flex-1 border border-outline-variant rounded-lg px-3 py-2 focus:outline-none focus:border-primary"/>
+          <button class="bg-primary text-on-primary px-4 py-2 rounded-lg material-symbols-outlined">send</button>
+        </form>
+      </section>
+
+      <!-- Bookings section (full width on lg) -->
+      <section class="lg:col-span-2">
+        <div class="flex items-center justify-between mb-3">
+          <h4 class="font-headline text-xl text-primary">Bookings</h4>
+          <button id="cd-add-booking" class="bg-primary text-on-primary px-4 py-2 rounded-lg text-sm font-semibold hover:opacity-90 flex items-center gap-1">
+            <span class="material-symbols-outlined text-[18px]">add</span> Add Booking
+          </button>
+        </div>
+        <div class="bg-surface-container-low border border-outline-variant/30 rounded-lg overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="bg-surface-container text-left text-on-surface-variant uppercase text-xs">
+              <tr><th class="px-4 py-3">Name</th><th class="px-4 py-3">Type</th><th class="px-4 py-3">Description</th><th class="px-4 py-3">Price</th><th class="px-4 py-3">Status</th><th class="px-4 py-3">Scheduled</th><th class="px-4 py-3 text-right">Actions</th></tr>
+            </thead>
+            <tbody id="cd-bookings-tbody"><tr><td colspan="7" class="text-center text-on-surface-variant py-6">No bookings yet.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
 <!-- Generic edit modal -->
 <div id="edit-modal" class="fixed inset-0 z-50 bg-black/60 hidden items-center justify-center p-4">
   <div class="bg-surface-container-lowest rounded-xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto">
@@ -189,6 +291,8 @@ tailwind.config = {
   </div>
 </div>
 
+<!-- Cloudinary upload widget (loaded once; admin.js opens it on demand) -->
+<script src="https://upload-widget.cloudinary.com/global/all.js" type="text/javascript"></script>
 <script src="assets/api.js"></script>
 <script src="assets/admin.js"></script>
 </body>

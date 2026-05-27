@@ -9,9 +9,10 @@ logger = logging.getLogger(__name__)
 RESEND_ENDPOINT = "https://api.resend.com/emails"
 
 
-async def send_notification(subject: str, html_body: str) -> bool:
+async def send_notification(subject: str, html_body: str, to: str | None = None) -> bool:
     """
-    Send a notification email via Resend. Returns True on success, False otherwise.
+    Send an email via Resend. If `to` is None, sends to the configured
+    notify_email (i.e. you). Pass `to=customer_email` to confirm receipt to a lead.
 
     Failures are logged but never raised — a broken email integration must not
     cause the lead/newsletter API to return an error to the visitor.
@@ -22,7 +23,7 @@ async def send_notification(subject: str, html_body: str) -> bool:
 
     payload = {
         "from": settings.from_email,
-        "to": [settings.notify_email],
+        "to": [to or settings.notify_email],
         "subject": subject,
         "html": html_body,
     }

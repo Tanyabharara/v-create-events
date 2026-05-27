@@ -19,6 +19,8 @@
             Tell us a bit about your wedding. Our team will reach out within 24 hours.
           </p>
           <form class="rv-form space-y-3">
+            <!-- Honeypot — hidden from humans, bots fill it, backend silently drops -->
+            <input name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"/>
             <input name="name" required placeholder="Your name" class="w-full border border-outline-variant rounded-lg px-4 py-3 font-body-md focus:outline-none focus:border-primary" />
             <input name="email" type="email" required placeholder="Email address" class="w-full border border-outline-variant rounded-lg px-4 py-3 font-body-md focus:outline-none focus:border-primary" />
             <input name="phone" placeholder="Phone (optional)" class="w-full border border-outline-variant rounded-lg px-4 py-3 font-body-md focus:outline-none focus:border-primary" />
